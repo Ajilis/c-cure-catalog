@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "name": "C-Cure Store",
+  "generatedAt": "2026-11-28T12:00:00Z",
+  "apps": [
+    {
+      "id": "org.fossify.gallery",
+      "name": "Fossify Gallery",
+      "summary": "Galerie photo et vidéo simple, sans publicité.",
+      "description": "Parcourez, organisez et retouchez vos photos et vidéos. Dossiers masqués, corbeille, éditeur intégré.",
+      "categories": [
+        "Photo",
+        "Multimédia"
+      ],
+      "license": "GPL-3.0",
+      "author": "Fossify",
+      "repo": "FossifyOrg/Gallery",
+      "repoUrl": "https://github.com/FossifyOrg/Gallery",
+      "website": null,
+      "iconUrl": "https://raw.githubusercontent.com/FossifyOrg/Gallery/main/fastlane/metadata/android/en-US/images/icon.png",
+      "stars": 1200,
+      "archived": false,
+      "antiFeatures": [],
+      "signingCertSha256": [],
+      "addedAt": "2026-11-28",
+      "release": {
+        "tag": "1.14.3",
+        "name": "1.14.3",
+        "publishedAt": "2026-11-21T17:10:55Z",
+        "url": "https://github.com/FossifyOrg/Gallery/releases/tag/1.14.3",
+        "prerelease": false,
+        "notes": "- Corrections de bugs\n- Traductions mises à jour",
+        "assets": [
+          {
+            "name": "gallery-50-foss-release.apk",
+            "url": "https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-50-foss-release.apk",
+            "size": 38587187,
+            "assetId": 500,
+            "updatedAt": "2026-11-21T17:12:00Z",
+            "sha256": null,
+            "packageName": "org.fossify.gallery",
+            "versionCode": 50,
+            "versionName": "1.14.3",
+            "minSdk": 26,
+            "abis": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "signer": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+          },
+          {
+            "name": "gallery-51-foss-armeabi-v7a-release.apk",
+            "url": "https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-51-foss-armeabi-v7a-release.apk",
+            "size": 15833497,
+            "assetId": 510,
+            "updatedAt": "2026-11-21T17:12:00Z",
+            "sha256": null,
+            "packageName": "org.fossify.gallery",
+            "versionCode": 51,
+            "versionName": "1.14.3",
+            "minSdk": 26,
+            "abis": [
+              "armeabi-v7a"
+            ],
+            "signer": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+          },
+          {
+            "name": "gallery-52-foss-arm64-v8a-release.apk",
+            "url": "https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-52-foss-arm64-v8a-release.apk",
+            "size": 17511219,
+            "assetId": 520,
+            "updatedAt": "2026-11-21T17:12:00Z",
+            "sha256": null,
+            "packageName": "org.fossify.gallery",
+            "versionCode": 52,
+            "versionName": "1.14.3",
+            "minSdk": 26,
+            "abis": [
+              "arm64-v8a"
+            ],
+            "signer": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+          },
+          {
+            "name": "gallery-54-foss-x86_64-release.apk",
+            "url": "https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-54-foss-x86_64-release.apk",
+            "size": 19293798,
+            "assetId": 540,
+            "updatedAt": "2026-11-21T17:12:00Z",
+            "sha256": null,
+            "packageName": "org.fossify.gallery",
+            "versionCode": 54,
+            "versionName": "1.14.3",
+            "minSdk": 26,
+            "abis": [
+              "x86_64"
+            ],
+            "signer": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+          }
+        ]
+      }
+    }
+  ]
+}

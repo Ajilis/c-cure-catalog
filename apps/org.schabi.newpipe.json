@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "org.schabi.newpipe",
+  "name": "NewPipe",
+  "summary": "Client YouTube léger, sans publicité ni services Google.",
+  "description": "NewPipe permet de regarder et d'écouter des vidéos YouTube, PeerTube, SoundCloud et Bandcamp sans compte ni services Google.\n\nLecture en arrière-plan, fenêtre flottante, téléchargement de vidéos et d'audio, abonnements locaux.",
+  "repo": "TeamNewPipe/NewPipe",
+  "author": "Team NewPipe",
+  "website": "https://newpipe.net",
+  "categories": [
+    "Multimédia",
+    "Internet"
+  ],
+  "apkPattern": "^NewPipe_v[0-9.]+\\.apk$",
+  "antiFeatures": [
+    "NonFreeNet"
+  ],
+  "addedAt": "2026-11-28"
+}

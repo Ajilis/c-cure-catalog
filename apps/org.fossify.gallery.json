@@ -1,0 +1,14 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "org.fossify.gallery",
+  "name": "Fossify Gallery",
+  "summary": "Galerie photo et vidéo simple, sans publicité.",
+  "description": "Parcourez, organisez et retouchez vos photos et vidéos. Dossiers masqués, corbeille, éditeur intégré.",
+  "repo": "FossifyOrg/Gallery",
+  "author": "Fossify",
+  "categories": [
+    "Photo",
+    "Multimédia"
+  ],
+  "addedAt": "2026-11-28"
+}

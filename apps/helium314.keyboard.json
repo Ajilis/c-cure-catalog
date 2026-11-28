@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "helium314.keyboard",
+  "name": "HeliBoard",
+  "summary": "Clavier open source, respectueux de la vie privée.",
+  "description": "Clavier personnalisable basé sur AOSP : thèmes, plusieurs langues, saisie gestuelle optionnelle, aucune permission réseau.",
+  "repo": "Helium314/HeliBoard",
+  "author": "Helium314",
+  "categories": [
+    "Outils",
+    "Productivité"
+  ],
+  "apkPattern": "-release\\.apk$",
+  "addedAt": "2026-11-28"
+}

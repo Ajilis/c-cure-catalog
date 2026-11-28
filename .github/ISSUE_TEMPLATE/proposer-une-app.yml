@@ -1,0 +1,67 @@
+name: Proposer une application
+description: Suggérer un projet open source à ajouter au catalogue
+title: "[App] "
+labels: ["nouvelle-app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Le store installe les APK **directement depuis les releases GitHub du projet d'origine** :
+        le projet doit donc publier ses APK dans ses releases.
+  - type: input
+    id: repo
+    attributes:
+      label: Dépôt GitHub
+      placeholder: https://github.com/proprietaire/projet
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Nom de l'application
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Nom de paquet (applicationId), si vous le connaissez
+      placeholder: org.exemple.app
+  - type: dropdown
+    id: category
+    attributes:
+      label: Catégorie principale
+      options:
+        - Communication
+        - Développement
+        - Éducation
+        - Finance
+        - Jeux
+        - Internet
+        - Lecture
+        - Météo
+        - Multimédia
+        - Navigation
+        - Photo
+        - Productivité
+        - Santé
+        - Sécurité
+        - Système
+        - Outils
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Description courte
+      description: Ce que fait l'application, en une ou deux phrases.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Vérifications
+      options:
+        - label: Les releases GitHub du projet contiennent des fichiers .apk
+          required: true
+        - label: Le projet est sous licence libre / open source
+          required: true

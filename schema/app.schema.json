@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ajilis.github.io/c-cure-catalog/schema/app.schema.json",
+  "title": "Fiche d'application du catalogue",
+  "description": "Une fiche par application, dans apps/<id>.json. Seuls id, name et repo sont obligatoires : le reste est complété automatiquement depuis GitHub quand c'est possible.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "repo"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "description": "Nom de paquet Android (applicationId). Doit correspondre au nom du fichier et au paquet contenu dans l'APK.",
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$"
+    },
+    "name": {
+      "description": "Nom affiché dans le store.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "summary": {
+      "description": "Résumé en une ligne. Par défaut : la description du dépôt GitHub.",
+      "type": "string",
+      "maxLength": 140
+    },
+    "description": {
+      "description": "Description longue (texte brut, sauts de ligne autorisés).",
+      "type": "string",
+      "maxLength": 4000
+    },
+    "repo": {
+      "description": "Dépôt GitHub d'origine, au format propriétaire/nom.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}$"
+    },
+    "author": {
+      "description": "Auteur ou équipe. Par défaut : le propriétaire du dépôt.",
+      "type": "string",
+      "maxLength": 80
+    },
+    "license": {
+      "description": "Identifiant SPDX (ex. GPL-3.0-or-later). Par défaut : la licence détectée par GitHub.",
+      "type": "string",
+      "maxLength": 60
+    },
+    "website": {
+      "description": "Site officiel, s'il diffère du dépôt.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "icon": {
+      "description": "URL https d'une icône carrée (PNG/WebP, 192 px ou plus). Par défaut : icône fastlane du dépôt, sinon avatar du propriétaire.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "categories": {
+      "description": "1 à 3 catégories parmi la liste fermée.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "Communication",
+          "Développement",
+          "Éducation",
+          "Finance",
+          "Jeux",
+          "Internet",
+          "Lecture",
+          "Météo",
+          "Multimédia",
+          "Navigation",
+          "Photo",
+          "Productivité",
+          "Santé",
+          "Sécurité",
+          "Système",
+          "Outils"
+        ]
+      }
+    },
+    "apkPattern": {
+      "description": "Expression régulière (syntaxe Python) appliquée au nom des fichiers de la release pour choisir les bons APK. Par défaut : \\.apk$",
+      "type": "string",
+      "format": "regex",
+      "maxLength": 200
+    },
+    "includePrereleases": {
+      "description": "Accepter les pré-versions (bêta). Par défaut : false.",
+      "type": "boolean"
+    },
+    "signingCertSha256": {
+      "description": "Empreinte(s) SHA-256 du certificat de signature attendu (64 caractères hexadécimaux minuscules, sans deux-points). Si renseigné, tout APK signé par une autre clé est rejeté par le catalogue ET par l'application.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "antiFeatures": {
+      "description": "Avertissements affichés à l'utilisateur (mêmes codes que F-Droid).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "Ads",
+          "Tracking",
+          "NonFreeNet",
+          "NonFreeDep",
+          "NonFreeAdd",
+          "UpstreamNonFree",
+          "KnownVuln",
+          "NSFW"
+        ]
+      }
+    },
+    "addedAt": {
+      "description": "Date d'ajout au catalogue (AAAA-MM-JJ).",
+      "type": "string",
+      "format": "date"
+    }
+  }
+}
