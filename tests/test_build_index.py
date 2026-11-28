@@ -53,8 +53,10 @@ class FakeSource:
     def releases(self, full_name):
         return self._releases
 
-    def url_exists(self, url):
-        return url.endswith("fastlane/metadata/android/en-US/images/icon.png")
+    def probe(self, url):
+        if url.endswith("fastlane/metadata/android/en-US/images/icon.png"):
+            return 200, "image/png", ""
+        return 404, "", ""
 
     def download(self, url, dest: Path) -> str:
         self.downloads.append(url)
@@ -196,6 +198,24 @@ class BuildTests(unittest.TestCase):
         index = bi.build_index([self.entry], FakeSource(None, []), bi.NoInspector(), None, report)
         self.assertEqual(index["apps"], [])
         self.assertTrue(report.errors)
+
+    def test_icon_behind_git_symlink_is_followed(self):
+        class SymlinkSource(FakeSource):
+            def probe(self, url):
+                if url.endswith("fastlane/metadata/android/en-US/images/icon.png"):
+                    return 200, "text/plain; charset=utf-8", "../../../../../assets/icon.png"
+                if url.endswith("/main/assets/icon.png"):
+                    return 200, "image/png", ""
+                return 404, "", ""
+        icon = bi.find_icon(self.entry, REPO, SymlinkSource(REPO, []))
+        self.assertEqual(icon, "https://raw.githubusercontent.com/FossifyOrg/Gallery/main/assets/icon.png")
+
+    def test_text_file_is_not_used_as_icon(self):
+        class TextSource(FakeSource):
+            def probe(self, url):
+                return 200, "text/plain", "version https://git-lfs.github.com/spec/v1\noid sha256:abc"
+        icon = bi.find_icon(self.entry, REPO, TextSource(REPO, []))
+        self.assertTrue(icon.startswith("https://avatars.githubusercontent.com/"))
 
     def test_no_release_keeps_app_with_github_link(self):
         report = bi.Report()

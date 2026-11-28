@@ -23,6 +23,7 @@ import hashlib
 import html
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -163,12 +164,17 @@ class GitHubClient:
     def releases(self, full_name: str) -> list[dict[str, Any]]:
         return self._get(f"/repos/{full_name}/releases", per_page=RELEASES_PER_PAGE) or []
 
-    def url_exists(self, url: str) -> bool:
+    def probe(self, url: str) -> tuple[int, str, str]:
+        """(code HTTP, type de contenu, début du contenu s'il s'agit de texte)."""
         try:
-            resp = self.session.head(url, timeout=15, allow_redirects=True)
-            return resp.status_code == 200
+            with self.session.get(url, timeout=15, stream=True) as resp:
+                ctype = resp.headers.get("Content-Type", "")
+                text = ""
+                if resp.status_code == 200 and ctype.startswith("text/"):
+                    text = resp.raw.read(300, decode_content=True).decode("utf-8", "replace")
+                return resp.status_code, ctype, text
         except Exception:  # noqa: BLE001 - une icône manquante n'est jamais bloquante
-            return False
+            return 0, "", ""
 
     def download(self, url: str, dest: Path) -> str:
         """Télécharge url dans dest et renvoie le SHA-256 du fichier."""
@@ -191,7 +197,7 @@ class GitHubClient:
 class Source(Protocol):
     def repo(self, full_name: str) -> dict[str, Any] | None: ...
     def releases(self, full_name: str) -> list[dict[str, Any]]: ...
-    def url_exists(self, url: str) -> bool: ...
+    def probe(self, url: str) -> tuple[int, str, str]: ...
     def download(self, url: str, dest: Path) -> str: ...
 
 
@@ -382,10 +388,23 @@ def find_icon(entry: dict[str, Any], repo: dict[str, Any], src: Source) -> str |
     if entry.get("icon"):
         return entry["icon"]
     branch = repo.get("default_branch", "main")
+    base = f"https://raw.githubusercontent.com/{repo['full_name']}/{branch}/"
     for candidate in ICON_CANDIDATES:
-        url = f"https://raw.githubusercontent.com/{repo['full_name']}/{branch}/{candidate}"
-        if src.url_exists(url):
-            return url
+        path = candidate
+        for _ in range(2):  # le fichier lui-même, puis la cible d'un éventuel lien symbolique
+            status, ctype, text = src.probe(base + path)
+            if status != 200:
+                break
+            if ctype.startswith("image/"):
+                return base + path
+            # Un lien symbolique git est servi comme du texte contenant le chemin de sa cible.
+            target = text.strip()
+            if not target or "\n" in target or len(target) > 200 or target.startswith(("version ", "http")):
+                break
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
+            if resolved.startswith("..") or resolved.startswith("/"):
+                break
+            path = resolved
     avatar = (repo.get("owner") or {}).get("avatar_url")
     return f"{avatar}{'&' if '?' in avatar else '?'}s=256" if avatar else None
 
