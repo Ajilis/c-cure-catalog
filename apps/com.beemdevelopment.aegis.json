@@ -10,5 +10,8 @@
   "categories": [
     "Sécurité"
   ],
+  "signingCertSha256": [
+    "c6db80a8e14e5230c1de8415ef820d13dc901d8fe33cf3acb57b6862d858a823"
+  ],
   "addedAt": "2026-11-28"
 }
