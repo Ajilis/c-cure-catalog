@@ -45,6 +45,7 @@ ICON_CANDIDATES = (
     "fastlane/metadata/android/en-US/images/icon.png",
     "fastlane/metadata/android/fr-FR/images/icon.png",
     "metadata/en-US/images/icon.png",
+    "app/src/main/ic_launcher-playstore.png",   # icône 512 px générée par Android Studio
 )
 
 
@@ -556,6 +557,7 @@ def print_details(index: dict[str, Any]) -> None:
     for app in index["apps"]:
         rel = app.get("release") or {}
         print(f"- {app['id']} ({app['name']}) : release {rel.get('tag', '—')} du {rel.get('publishedAt', '—')}")
+        print(f"    icône : {app.get('iconUrl')}")
         for a in rel.get("assets", []):
             print(f"    {a['name']} | {a['size'] // 1_000_000} Mo | paquet={a.get('packageName')} "
                   f"versionCode={a.get('versionCode')} versionName={a.get('versionName')} minSdk={a.get('minSdk')} "
