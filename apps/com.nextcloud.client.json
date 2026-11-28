@@ -3,7 +3,7 @@
   "id": "com.nextcloud.client",
   "name": "Nextcloud",
   "summary": "Accédez à vos fichiers Nextcloud et synchronisez photos et documents.",
-  "description": "Client officiel pour votre serveur Nextcloud : parcourir et partager vos fichiers, envoi automatique des photos, synchronisation de dossiers et accès hors ligne.",
+  "description": "Client officiel pour votre serveur Nextcloud : parcourir et partager vos fichiers, envoi automatique des photos, synchronisation de dossiers et accès hors ligne.\n\nVariante sans services Google : pas de notifications push.",
   "repo": "nextcloud/android",
   "author": "Nextcloud",
   "website": "https://nextcloud.com",
@@ -11,7 +11,7 @@
     "Productivité",
     "Outils"
   ],
-  "apkPattern": "-gplay-.*\\.apk$",
+  "apkPattern": "-generic-.*\\.apk$",
   "signingCertSha256": [
     "fb009522f65e25802261b67b10a45fd70e610031976f40b28a649e152ded0373"
   ],
