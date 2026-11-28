@@ -47,7 +47,7 @@
 
   <ol>
     <li>Touchez <strong>Télécharger pour Android</strong> depuis votre téléphone.</li>
-    <li>Ouvrez le fichier <strong>CCureStore.apk</strong> une fois téléchargé.</li>
+    <li>Ouvrez le fichier <strong id="file">CCureStore.apk</strong> une fois téléchargé.</li>
     <li>Si Android le demande, autorisez votre navigateur à <strong>installer des applications</strong>, puis revenez en arrière.</li>
     <li>Touchez <strong>Installer</strong>, puis ouvrez C-Cure Store.</li>
   </ol>
@@ -65,15 +65,29 @@
 <script>
 (async () => {
   const btn = document.getElementById("download"), meta = document.getElementById("meta");
+  const api = "https://api.github.com/repos/Ajilis/c-cure-store/releases/";
+  const headers = { Accept: "application/vnd.github+json" };
+  const mo = n => (n / 1048576).toFixed(1).replace(".", ",") + " Mo";
+  const day = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  // Tant qu'aucune version officielle n'existe, la page propose la pré-release « test » (APK de debug).
+  async function versionDeTest() {
+    const r = await fetch(api + "tags/test", { headers });
+    const apk = r.ok ? ((await r.json()).assets || []).find(a => a.name === "CCureStore-test.apk") : null;
+    if (!apk) { meta.textContent = "La première version est en cours de préparation. Revenez bientôt !"; return; }
+    btn.href = apk.browser_download_url;
+    btn.textContent = "Télécharger la version de test";
+    document.getElementById("file").textContent = apk.name;
+    meta.textContent = `Version de test · ${mo(apk.size)} · ${day(apk.updated_at)}`;
+    btn.removeAttribute("aria-disabled");
+  }
   try {
-    const r = await fetch("https://api.github.com/repos/Ajilis/c-cure-store/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
-    if (r.status === 404) { meta.textContent = "La première version est en cours de préparation. Revenez bientôt !"; return; }
+    const r = await fetch(api + "latest", { headers });
+    if (r.status === 404) return await versionDeTest();
     if (!r.ok) throw new Error(r.status);
     const rel = await r.json();
     const apk = (rel.assets || []).find(a => a.name === "CCureStore.apk");
-    if (!apk) { meta.textContent = "La première version est en cours de préparation. Revenez bientôt !"; return; }
-    const date = new Date(rel.published_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-    meta.textContent = `Version ${rel.tag_name.replace(/^v/, "")} · ${(apk.size / 1048576).toFixed(1).replace(".", ",")} Mo · ${date}`;
+    if (!apk) return await versionDeTest();
+    meta.textContent = `Version ${rel.tag_name.replace(/^v/, "")} · ${mo(apk.size)} · ${day(rel.published_at)}`;
     btn.removeAttribute("aria-disabled");
   } catch (e) {
     meta.textContent = "";
