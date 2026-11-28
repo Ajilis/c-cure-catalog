@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "com.x8bit.bitwarden",
+  "name": "Bitwarden",
+  "summary": "Gestionnaire de mots de passe open source, chiffré de bout en bout.",
+  "description": "Coffre-fort chiffré pour mots de passe, identifiants, cartes et notes, synchronisé entre vos appareils, avec remplissage automatique et codes de vérification.",
+  "repo": "bitwarden/android",
+  "author": "Bitwarden",
+  "website": "https://bitwarden.com",
+  "categories": [
+    "Sécurité"
+  ],
+  "apkPattern": "^com\\.x8bit\\.bitwarden\\.apk$",
+  "addedAt": "2026-11-28"
+}

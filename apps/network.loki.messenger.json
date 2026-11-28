@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "network.loki.messenger",
+  "name": "Session",
+  "summary": "Messagerie chiffrée et décentralisée, sans numéro de téléphone.",
+  "description": "Session ne demande ni numéro de téléphone ni adresse e-mail : votre identifiant est une clé publique.\n\nLes messages passent par un réseau décentralisé de nœuds qui masque votre adresse IP.",
+  "repo": "session-foundation/session-android",
+  "author": "Session Technology Foundation",
+  "website": "https://getsession.org",
+  "categories": [
+    "Communication",
+    "Sécurité"
+  ],
+  "apkPattern": "-play-release\\.apk$",
+  "addedAt": "2026-11-28"
+}

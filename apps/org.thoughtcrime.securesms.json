@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "org.thoughtcrime.securesms",
+  "name": "Signal",
+  "summary": "Messagerie chiffrée de bout en bout : messages, appels audio et vidéo, groupes.",
+  "description": "Signal chiffre de bout en bout les messages, appels, groupes et pièces jointes.\n\nDéveloppé par une fondation à but non lucratif. L'inscription nécessite un numéro de téléphone.",
+  "repo": "signalapp/Signal-Android",
+  "author": "Signal Foundation",
+  "website": "https://signal.org",
+  "categories": [
+    "Communication",
+    "Sécurité"
+  ],
+  "addedAt": "2026-11-28"
+}

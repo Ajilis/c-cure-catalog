@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "org.amnezia.vpn",
+  "name": "Amnezia VPN",
+  "summary": "VPN libre pour votre propre serveur, conçu pour résister à la censure.",
+  "description": "AmneziaVPN installe et gère un VPN sur votre propre serveur (AmneziaWG, WireGuard, OpenVPN, Xray…) et propose des protocoles pensés pour contourner le blocage des VPN.",
+  "repo": "amnezia-vpn/amnezia-client",
+  "author": "Amnezia",
+  "website": "https://amnezia.org",
+  "categories": [
+    "Sécurité",
+    "Internet"
+  ],
+  "apkPattern": "_android.*\\.apk$",
+  "addedAt": "2026-11-28"
+}
