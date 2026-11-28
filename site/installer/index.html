@@ -42,7 +42,7 @@
   </div>
 </section>
 <main>
-  <a id="download" class="btn" href="https://github.com/Ajilis/c-cure-store/releases/latest/download/CCureStore.apk" aria-disabled="true">Télécharger pour Android</a>
+  <a id="download" class="btn" href="https://github.com/Ajilis/c-cure-store/releases" aria-disabled="true">Télécharger pour Android</a>
   <div id="meta" class="meta">Recherche de la dernière version…</div>
 
   <ol>
@@ -72,6 +72,7 @@
   // Tant qu'aucune version officielle n'existe, la page propose la pré-release « test » (APK de debug).
   async function versionDeTest() {
     const r = await fetch(api + "tags/test", { headers });
+    if (!r.ok && r.status !== 404) throw new Error(r.status);
     const apk = r.ok ? ((await r.json()).assets || []).find(a => a.name === "CCureStore-test.apk") : null;
     if (!apk) { meta.textContent = "La première version est en cours de préparation. Revenez bientôt !"; return; }
     btn.href = apk.browser_download_url;
@@ -87,10 +88,12 @@
     const rel = await r.json();
     const apk = (rel.assets || []).find(a => a.name === "CCureStore.apk");
     if (!apk) return await versionDeTest();
+    btn.href = apk.browser_download_url;
     meta.textContent = `Version ${rel.tag_name.replace(/^v/, "")} · ${mo(apk.size)} · ${day(rel.published_at)}`;
     btn.removeAttribute("aria-disabled");
   } catch (e) {
-    meta.textContent = "";
+    // API indisponible (limite de requêtes…) : le bouton mène à la page des versions.
+    meta.textContent = "Choisissez le fichier .apk de la version la plus récente.";
     btn.removeAttribute("aria-disabled");
   }
 })();
