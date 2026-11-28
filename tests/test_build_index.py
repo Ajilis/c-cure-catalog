@@ -5,6 +5,7 @@ Lancer : python -m unittest discover -s tests -v
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_index as bi  # noqa: E402
+
+# Les messages volontairement invalides des tests ne doivent pas devenir des annotations GitHub.
+os.environ.pop("GITHUB_ACTIONS", None)
 
 SIGNER_OK = "a" * 64
 SIGNER_BAD = "b" * 64
@@ -99,6 +103,10 @@ class ParsingTests(unittest.TestCase):
 
     def test_parse_signer_lowercases(self):
         self.assertEqual(bi.parse_signer(APKSIGNER), "a" * 64)
+
+    def test_parse_signer_with_key_rotation(self):
+        text = "Signer (minSdkVersion=33, maxSdkVersion=2147483647) certificate SHA-256 digest: " + "B" * 64
+        self.assertEqual(bi.parse_signer(text), "b" * 64)
 
 
 class ReleaseSelectionTests(unittest.TestCase):

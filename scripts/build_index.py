@@ -238,6 +238,9 @@ class SdkInspector:
         )
         info["signer"] = parse_signer(certs.stdout) if certs.returncode == 0 else None
         info["signatureValid"] = certs.returncode == 0 and info["signer"] is not None
+        if not info["signatureValid"]:
+            output = (certs.stderr.strip() or certs.stdout.strip()).splitlines()
+            info["signatureError"] = f"apksigner code {certs.returncode} : " + " | ".join(output[-3:])[:300]
         return info
 
 
@@ -251,7 +254,9 @@ class NoInspector:
 _PACKAGE_RE = re.compile(r"^package: name='([^']+)' versionCode='(\d*)' versionName='([^']*)'", re.M)
 _MINSDK_RE = re.compile(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", re.M)
 _NATIVE_RE = re.compile(r"^native-code:(.*)$", re.M)
-_SIGNER_RE = re.compile(r"^Signer #1 certificate SHA-256 digest: ([0-9a-fA-F]{64})", re.M)
+# « Signer #1 certificate SHA-256 digest: … » ou, avec rotation de clé (v3.1),
+# « Signer (minSdkVersion=…) certificate SHA-256 digest: … ».
+_SIGNER_RE = re.compile(r"^Signer\b[^\n]*?certificate SHA-256 digest: ([0-9a-fA-F]{64})", re.M)
 
 
 def parse_badging(text: str) -> dict[str, Any]:
@@ -341,8 +346,10 @@ def build_asset(raw: dict[str, Any], entry: dict[str, Any], src: Source, inspect
             return None
         finally:
             tmp.unlink(missing_ok=True)
+        detail = info.pop("signatureError", None)
         if not info.pop("signatureValid", False):
-            report.error(f"{app_id} : {asset['name']} a une signature absente ou invalide, ignoré")
+            report.error(f"{app_id} : {asset['name']} a une signature absente ou invalide, ignoré"
+                         + (f" ({detail})" if detail else ""))
             return None
         asset.update(info)
 

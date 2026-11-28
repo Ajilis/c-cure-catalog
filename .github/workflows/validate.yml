@@ -28,6 +28,12 @@ jobs:
 
       - run: pip install -r scripts/requirements.txt
 
+      # apksigner (SDK Android préinstallé sur le runner) a besoin d'un Java sur le PATH.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Tests du script
         run: python -m unittest discover -s tests -v
 
