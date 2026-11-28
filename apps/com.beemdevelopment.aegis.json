@@ -1,0 +1,14 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "com.beemdevelopment.aegis",
+  "name": "Aegis Authenticator",
+  "summary": "Codes de double authentification (2FA) dans un coffre chiffré, hors ligne.",
+  "description": "Génère les codes de double authentification (TOTP, HOTP) de vos comptes, conservés dans un coffre chiffré protégé par mot de passe ou biométrie.\n\nSauvegardes chiffrées, import depuis d'autres applications, aucun accès réseau.",
+  "repo": "beemdevelopment/Aegis",
+  "author": "Beem Development",
+  "website": "https://getaegis.app",
+  "categories": [
+    "Sécurité"
+  ],
+  "addedAt": "2026-11-28"
+}

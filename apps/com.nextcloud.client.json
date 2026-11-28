@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "com.nextcloud.client",
+  "name": "Nextcloud",
+  "summary": "Accédez à vos fichiers Nextcloud et synchronisez photos et documents.",
+  "description": "Client officiel pour votre serveur Nextcloud : parcourir et partager vos fichiers, envoi automatique des photos, synchronisation de dossiers et accès hors ligne.",
+  "repo": "nextcloud/android",
+  "author": "Nextcloud",
+  "website": "https://nextcloud.com",
+  "categories": [
+    "Productivité",
+    "Outils"
+  ],
+  "addedAt": "2026-11-28"
+}
