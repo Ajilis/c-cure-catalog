@@ -551,6 +551,17 @@ données brutes : <a href="index.json"><code>index.json</code></a></p>
 """
 
 
+def print_details(index: dict[str, Any]) -> None:
+    """Détail des APK retenus, dans le journal du workflow (diagnostic)."""
+    for app in index["apps"]:
+        rel = app.get("release") or {}
+        print(f"- {app['id']} ({app['name']}) : release {rel.get('tag', '—')} du {rel.get('publishedAt', '—')}")
+        for a in rel.get("assets", []):
+            print(f"    {a['name']} | {a['size'] // 1_000_000} Mo | paquet={a.get('packageName')} "
+                  f"versionCode={a.get('versionCode')} versionName={a.get('versionName')} minSdk={a.get('minSdk')} "
+                  f"abis={','.join(a.get('abis') or []) or 'universel'} signataire={a.get('signer')}")
+
+
 def fetch_previous(url: str | None, report: Report) -> dict[str, Any] | None:
     if not url:
         return None
@@ -597,6 +608,7 @@ def main(argv: list[str] | None = None) -> int:
     index = build_index(entries, src, inspector, previous, report, only=only, strict=args.strict)
     write_outputs(index, args.out)
     print(f"{len(index['apps'])} application(s) écrite(s) dans {args.out / 'index.json'}")
+    print_details(index)
     report.write_step_summary()
     # En publication, un projet en erreur (dépôt supprimé, APK mal signé…) est écarté
     # mais ne bloque pas la mise à jour du reste du catalogue.
