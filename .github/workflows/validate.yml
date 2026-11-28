@@ -29,7 +29,7 @@ jobs:
       - run: pip install -r scripts/requirements.txt
 
       # apksigner (SDK Android préinstallé sur le runner) a besoin d'un Java sur le PATH.
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -62,7 +62,7 @@ jobs:
 
       - name: Aperçu de l'index généré
         if: steps.changed.outputs.ids != ''
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: apercu-catalogue
           path: /tmp/catalogue/index.json

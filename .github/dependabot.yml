@@ -1,10 +1,18 @@
 version: 2
 updates:
+  # Actions GitHub : une seule Pull Request par mois, toutes versions confondues.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  # Dépendances Python du script : une seule Pull Request par mois.
   - package-ecosystem: pip
     directory: /scripts
     schedule:
       interval: monthly
+    groups:
+      python:
+        patterns: ["*"]
