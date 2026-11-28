@@ -520,8 +520,26 @@ def write_outputs(index: dict[str, Any], out: Path) -> None:
     (out / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     shutil.copytree(ROOT / "schema", out / "schema", dirs_exist_ok=True)
+    if (ROOT / "site").is_dir():   # pages statiques (page d'installation…)
+        shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
+    write_install_qr(out)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "index.html").write_text(render_html(index), encoding="utf-8")
+
+
+def write_install_qr(out: Path) -> None:
+    """QR code vers la page d'installation (SITE_URL fourni par le workflow)."""
+    site = os.environ.get("SITE_URL")
+    if not site or not (out / "installer").is_dir():
+        return
+    try:
+        import segno
+    except ImportError:
+        print("segno absent : QR code non généré", file=sys.stderr)
+        return
+    url = site.rstrip("/").lower() + "/installer/"
+    segno.make(url, error="m").save(str(out / "installer" / "qr.svg"), scale=6, border=2,
+                                    dark="#15191A", light="#ffffff")
 
 
 def render_html(index: dict[str, Any]) -> str:
