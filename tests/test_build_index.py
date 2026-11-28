@@ -104,6 +104,14 @@ class ParsingTests(unittest.TestCase):
     def test_parse_signer_lowercases(self):
         self.assertEqual(bi.parse_signer(APKSIGNER), "a" * 64)
 
+    def test_parse_signers_recent_apksigner_format(self):
+        text = ("V2 Signer: certificate DN: CN=x\n"
+                "V2 Signer: certificate SHA-256 digest: " + "C" * 64 + "\n"
+                "V3.0 Signer: certificate SHA-256 digest: " + "c" * 64 + "\n"
+                "V3.1 Signer: certificate SHA-256 digest: " + "d" * 64 + "\n")
+        self.assertEqual(bi.parse_signers(text), ["c" * 64, "d" * 64])
+        self.assertEqual(bi.parse_signer(text), "c" * 64)
+
     def test_parse_signer_with_key_rotation(self):
         text = "Signer (minSdkVersion=33, maxSdkVersion=2147483647) certificate SHA-256 digest: " + "B" * 64
         self.assertEqual(bi.parse_signer(text), "b" * 64)

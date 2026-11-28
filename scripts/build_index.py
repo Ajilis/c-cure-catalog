@@ -236,8 +236,10 @@ class SdkInspector:
             [self.apksigner, "verify", "--print-certs", str(apk)],
             capture_output=True, text=True, timeout=120,
         )
-        info["signer"] = parse_signer(certs.stdout) if certs.returncode == 0 else None
-        info["signatureValid"] = certs.returncode == 0 and info["signer"] is not None
+        signers = parse_signers(certs.stdout) if certs.returncode == 0 else []
+        info["signer"] = signers[0] if signers else None
+        info["signers"] = signers
+        info["signatureValid"] = bool(signers)
         if not info["signatureValid"]:
             output = (certs.stderr.strip() or certs.stdout.strip()).splitlines()
             info["signatureError"] = f"apksigner code {certs.returncode} : " + " | ".join(output[-3:])[:300]
@@ -254,9 +256,10 @@ class NoInspector:
 _PACKAGE_RE = re.compile(r"^package: name='([^']+)' versionCode='(\d*)' versionName='([^']*)'", re.M)
 _MINSDK_RE = re.compile(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", re.M)
 _NATIVE_RE = re.compile(r"^native-code:(.*)$", re.M)
-# « Signer #1 certificate SHA-256 digest: … » ou, avec rotation de clé (v3.1),
-# « Signer (minSdkVersion=…) certificate SHA-256 digest: … ».
-_SIGNER_RE = re.compile(r"^Signer\b[^\n]*?certificate SHA-256 digest: ([0-9a-fA-F]{64})", re.M)
+# Formats de sortie selon la version d'apksigner :
+#   « Signer #1 certificate SHA-256 digest: … »
+#   « V2 Signer: certificate SHA-256 digest: … », « V3.0 Signer: … », « V3.1 Signer: … » (rotation de clé)
+_SIGNER_RE = re.compile(r"^(?:V[0-9.]+ )?Signer\b[^\n]*?certificate SHA-256 digest: ([0-9a-fA-F]{64})", re.M)
 
 
 def parse_badging(text: str) -> dict[str, Any]:
@@ -274,15 +277,24 @@ def parse_badging(text: str) -> dict[str, Any]:
     }
 
 
+def parse_signers(text: str) -> list[str]:
+    """Empreintes distinctes, dans l'ordre d'apparition (la première est la clé d'origine)."""
+    seen: list[str] = []
+    for digest in _SIGNER_RE.findall(text):
+        if digest.lower() not in seen:
+            seen.append(digest.lower())
+    return seen
+
+
 def parse_signer(text: str) -> str | None:
-    match = _SIGNER_RE.search(text)
-    return match.group(1).lower() if match else None
+    signers = parse_signers(text)
+    return signers[0] if signers else None
 
 
 # --------------------------------------------------------------------------- #
 # Construction
 # --------------------------------------------------------------------------- #
-INSPECTION_KEYS = ("sha256", "packageName", "versionCode", "versionName", "minSdk", "abis", "signer")
+INSPECTION_KEYS = ("sha256", "packageName", "versionCode", "versionName", "minSdk", "abis", "signer", "signers")
 
 
 def pick_release(releases: Iterable[dict[str, Any]], entry: dict[str, Any]) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
@@ -322,6 +334,7 @@ def build_asset(raw: dict[str, Any], entry: dict[str, Any], src: Source, inspect
         "updatedAt": raw.get("updated_at"),
         **{k: None for k in INSPECTION_KEYS},
         "abis": [],
+        "signers": [],
     }
     gh_digest = raw.get("digest") or ""
     if gh_digest.startswith("sha256:"):
@@ -358,7 +371,8 @@ def build_asset(raw: dict[str, Any], entry: dict[str, Any], src: Source, inspect
                     "(affinez apkPattern)")
         return None
     pinned = entry.get("signingCertSha256")
-    if pinned and asset["signer"] and asset["signer"] not in pinned:
+    known = asset.get("signers") or ([asset["signer"]] if asset["signer"] else [])
+    if pinned and known and not set(known) & set(pinned):
         report.error(f"{app_id} : {asset['name']} est signé par une clé inattendue ({asset['signer']}), ignoré")
         return None
     return asset
