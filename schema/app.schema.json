@@ -122,6 +122,37 @@
         ]
       }
     },
+    "config": {
+      "description": "Fichier de configuration proposé par le store (bouton « Installer la configuration ») : il est enregistré dans Téléchargements, puis l'utilisateur l'importe dans l'application en suivant les étapes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "steps"],
+      "properties": {
+        "file": {
+          "description": "Chemin du fichier dans ce dépôt : configs/<id de l'application>/<nom du fichier>.",
+          "type": "string",
+          "pattern": "^configs/[A-Za-z0-9._-]+/[A-Za-z0-9_-][A-Za-z0-9._-]*$",
+          "maxLength": 200
+        },
+        "title": {
+          "description": "Nom affiché de la configuration (par défaut : « Configuration »).",
+          "type": "string",
+          "maxLength": 60
+        },
+        "description": {
+          "description": "Ce que contient la configuration, en une ou deux phrases.",
+          "type": "string",
+          "maxLength": 300
+        },
+        "steps": {
+          "description": "Étapes d'import dans l'application, affichées après l'enregistrement du fichier.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
+    },
     "addedAt": {
       "description": "Date d'ajout au catalogue (AAAA-MM-JJ).",
       "type": "string",

@@ -224,6 +224,47 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(index["apps"][0]["repoUrl"], "https://github.com/FossifyOrg/Gallery")
 
 
+class ConfigTests(unittest.TestCase):
+    entry = dict(BuildTests.entry, config={
+        "file": "configs/org.fossify.gallery/reglages.gz", "title": "Réglages THE PHONE",
+        "steps": ["Ouvrez l'application", "Importez le fichier"]})
+
+    def build(self, entry, files):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel, data in files.items():
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_bytes(data)
+            report = bi.Report()
+            index = bi.build_index([entry], FakeSource(REPO, []), bi.NoInspector(), None, report, root=root)
+            return index["apps"][0], report
+
+    def test_config_is_hashed_and_published(self):
+        import hashlib
+        app, report = self.build(self.entry, {"configs/org.fossify.gallery/reglages.gz": b"abc"})
+        self.assertEqual(report.errors, [])
+        self.assertEqual(app["config"], {
+            "path": "configs/org.fossify.gallery/reglages.gz", "fileName": "reglages.gz", "size": 3,
+            "sha256": hashlib.sha256(b"abc").hexdigest(), "title": "Réglages THE PHONE",
+            "description": None, "steps": ["Ouvrez l'application", "Importez le fichier"]})
+
+    def test_missing_config_file_is_an_error_but_app_is_kept(self):
+        app, report = self.build(self.entry, {})
+        self.assertIsNone(app["config"])
+        self.assertTrue(any("introuvable" in e for e in report.errors))
+
+    def test_config_of_another_app_folder_is_refused(self):
+        entry = dict(self.entry, config=dict(self.entry["config"], file="configs/autre.app/reglages.gz"))
+        app, report = self.build(entry, {"configs/autre.app/reglages.gz": b"abc"})
+        self.assertIsNone(app["config"])
+        self.assertTrue(any("doit être dans configs/org.fossify.gallery/" in e for e in report.errors))
+
+    def test_app_without_config(self):
+        app, report = self.build(BuildTests.entry, {})
+        self.assertIsNone(app["config"])
+        self.assertEqual(report.errors, [])
+
+
 class EntriesTests(unittest.TestCase):
     def test_repository_entries_are_valid(self):
         report = bi.Report()

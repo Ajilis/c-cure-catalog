@@ -38,6 +38,7 @@ FORMAT_VERSION = 1
 CATALOG_NAME = os.environ.get("CATALOG_NAME", "C-Cure Store")
 DEFAULT_APK_PATTERN = r"\.apk$"
 MAX_APKS_PER_APP = 8          # évite de télécharger des dizaines d'APK pour un seul projet
+MAX_CONFIG_BYTES = 5 * 1024 * 1024   # fichier de configuration proposé par le store
 MAX_APK_BYTES = 400 * 1024 * 1024
 MAX_NOTES_CHARS = 5000
 RELEASES_PER_PAGE = 15
@@ -410,8 +411,38 @@ def find_icon(entry: dict[str, Any], repo: dict[str, Any], src: Source) -> str |
     return f"{avatar}{'&' if '?' in avatar else '?'}s=256" if avatar else None
 
 
+def build_config(entry: dict[str, Any], root: Path, report: Report) -> dict[str, Any] | None:
+    """Fichier de configuration (configs/<id>/<fichier>) publié avec le catalogue et vérifié par le store."""
+    cfg = entry.get("config")
+    if not cfg:
+        return None
+    rel = cfg["file"]
+    app_id = entry["id"]
+    folder = f"configs/{app_id}/"
+    path = (root / rel).resolve()
+    if not rel.startswith(folder) or not path.is_relative_to((root / folder).resolve()):
+        report.error(f"{app_id} : le fichier de configuration doit être dans {folder}")
+        return None
+    if not path.is_file():
+        report.error(f"{app_id} : fichier de configuration introuvable ({rel})")
+        return None
+    data = path.read_bytes()
+    if not data or len(data) > MAX_CONFIG_BYTES:
+        report.error(f"{app_id} : fichier de configuration vide ou trop gros ({len(data)} octets)")
+        return None
+    return {
+        "path": rel,
+        "fileName": path.name,
+        "size": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "title": cfg.get("title"),
+        "description": cfg.get("description"),
+        "steps": cfg["steps"],
+    }
+
+
 def build_app(entry: dict[str, Any], src: Source, inspector: Inspector, cache: dict[int, dict[str, Any]],
-              report: Report, workdir: Path) -> dict[str, Any] | None:
+              report: Report, workdir: Path, root: Path = ROOT) -> dict[str, Any] | None:
     app_id = entry["id"]
     repo = src.repo(entry["repo"])
     if repo is None:
@@ -438,6 +469,7 @@ def build_app(entry: dict[str, Any], src: Source, inspector: Inspector, cache: d
         "antiFeatures": entry.get("antiFeatures", []),
         "signingCertSha256": entry.get("signingCertSha256", []),
         "addedAt": entry.get("addedAt"),
+        "config": build_config(entry, root, report),
         "release": None,
     }
 
@@ -468,7 +500,7 @@ def build_app(entry: dict[str, Any], src: Source, inspector: Inspector, cache: d
 
 def build_index(entries: list[dict[str, Any]], src: Source, inspector: Inspector,
                 previous: dict[str, Any] | None, report: Report, only: set[str] | None = None,
-                strict: bool = False) -> dict[str, Any]:
+                strict: bool = False, root: Path = ROOT) -> dict[str, Any]:
     cache = previous_assets(previous)
     previous_by_id = {a["id"]: a for a in (previous or {}).get("apps", []) if "id" in a}
     if not inspector.available:
@@ -481,12 +513,12 @@ def build_index(entries: list[dict[str, Any]], src: Source, inspector: Inspector
                 continue
             errors_before, warnings_before = len(report.errors), len(report.warnings)
             try:
-                record = build_app(entry, src, inspector, cache, report, Path(tmp))
+                record = build_app(entry, src, inspector, cache, report, Path(tmp), root)
             except GitHubError as exc:
                 old = previous_by_id.get(entry["id"])
                 if old and not strict:
                     report.warn(f"{entry['id']} : GitHub indisponible ({exc}), données précédentes conservées")
-                    record = old
+                    record = dict(old, config=build_config(entry, root, report))
                 else:
                     report.error(f"{entry['id']} : {exc}")
                     record = None
@@ -520,6 +552,8 @@ def write_outputs(index: dict[str, Any], out: Path) -> None:
     (out / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     shutil.copytree(ROOT / "schema", out / "schema", dirs_exist_ok=True)
+    if (ROOT / "configs").is_dir():   # fichiers de configuration proposés par le store
+        shutil.copytree(ROOT / "configs", out / "configs", dirs_exist_ok=True)
     if (ROOT / "site").is_dir():   # pages statiques (page d'installation…)
         shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
     write_install_qr(out)
