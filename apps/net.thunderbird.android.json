@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "net.thunderbird.android",
+  "name": "Thunderbird",
+  "summary": "Messagerie e-mail open source et respectueuse de la vie privée.",
+  "description": "Réunit tous vos comptes e-mail (IMAP, POP3) dans une seule application, avec une boîte de réception unifiée. Compatible avec la plupart des fournisseurs : Gmail, Outlook, iCloud, Yahoo…\n\nDéveloppée par l'équipe de Mozilla Thunderbird à partir de K-9 Mail, entièrement open source et sans collecte de données personnelles.",
+  "repo": "thunderbird/thunderbird-android",
+  "author": "MZLA Technologies (Mozilla)",
+  "website": "https://www.thunderbird.net",
+  "categories": ["Communication"],
+  "apkPattern": "^thunderbird-\\d[\\d.]*\\.apk$",
+  "signingCertSha256": [
+    "b6524779b3dbbc5ac17a5ac271ddb29dcfbf723578c238e03c3c217811356dd1"
+  ],
+  "addedAt": "2026-11-29"
+}
