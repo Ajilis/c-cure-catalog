@@ -6,10 +6,23 @@
   "description": "Filtre les appels, les SMS et les notifications indésirables à l'aide de règles : contacts, numéros ou contenus de SMS (expressions régulières), attestation STIR des appels, appels répétés, numéros composés, applications utilisées récemment, plages horaires.\n\nPeut aussi filtrer les notifications des applications de votre choix et extraire le numéro des notifications de messagerie vocale. Open source, nécessite Android 10 ou plus récent.",
   "repo": "KerballOne/SpamBlocker-Extended",
   "author": "KerballOne",
-  "categories": ["Sécurité"],
+  "categories": [
+    "Sécurité"
+  ],
   "apkPattern": "^SpamBlocker-Extended-\\d[\\d.]*\\.apk$",
   "signingCertSha256": [
     "47ccf88ffc2985edae38965edf770a338d858fa5d1ae8b80ddf720f744e48cf3"
   ],
+  "config": {
+    "file": "configs/dev.kerballone.spamblocker/SpamBlocker_France_global_v5.gz",
+    "title": "Anti-spam France",
+    "description": "Bloque les numéros de démarchage (préfixes réservés de métropole et d'outre-mer) et des opérateurs souvent utilisés pour le spam, laisse passer les organismes officiels, filtre les SMS d'hameçonnage et vérifie les numéros inconnus sur doisjerepondre.fr. Remplace vos réglages actuels.",
+    "steps": [
+      "Ouvrez SpamBlocker Extended et touchez l'onglet Paramètres.",
+      "Descendez jusqu'à la section Divers (touchez son titre pour la déplier si besoin).",
+      "Sur la ligne Sauvegarde, touchez « Importer » et choisissez SpamBlocker_France_global_v5.gz dans Téléchargements.",
+      "Gardez tous les éléments cochés et validez, puis touchez « OK » au message « Importé avec succès » : l'application redémarre avec la nouvelle configuration."
+    ]
+  },
   "addedAt": "2026-11-29"
 }
