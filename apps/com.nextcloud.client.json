@@ -7,10 +7,7 @@
   "repo": "nextcloud/android",
   "author": "Nextcloud",
   "website": "https://nextcloud.com",
-  "categories": [
-    "Productivité",
-    "Outils"
-  ],
+  "categories": ["Productivité"],
   "apkPattern": "-generic-.*\\.apk$",
   "signingCertSha256": [
     "fb009522f65e25802261b67b10a45fd70e610031976f40b28a649e152ded0373"

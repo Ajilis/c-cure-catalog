@@ -7,10 +7,7 @@
   "repo": "session-foundation/session-android",
   "author": "Session Technology Foundation",
   "website": "https://getsession.org",
-  "categories": [
-    "Communication",
-    "Sécurité"
-  ],
+  "categories": ["Communication"],
   "apkPattern": "-play-release\\.apk$",
   "signingCertSha256": [
     "f2a0ecf70686447d1d6c6cbbf58c42890500ccf41af372ae2099303980824edd"

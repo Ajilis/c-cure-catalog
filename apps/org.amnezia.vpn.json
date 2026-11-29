@@ -7,10 +7,7 @@
   "repo": "amnezia-vpn/amnezia-client",
   "author": "Amnezia",
   "website": "https://amnezia.org",
-  "categories": [
-    "Sécurité",
-    "Internet"
-  ],
+  "categories": ["Sécurité"],
   "apkPattern": "_android.*\\.apk$",
   "signingCertSha256": [
     "735ded9e687ab6b4ebc7b1f93b57f1f07310282167d160e684cfafaaff0d3e94"

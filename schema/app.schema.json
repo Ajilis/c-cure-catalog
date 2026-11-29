@@ -59,10 +59,10 @@
       "pattern": "^https://"
     },
     "categories": {
-      "description": "1 à 3 catégories parmi la liste fermée.",
+      "description": "Une seule catégorie, parmi la liste fermée (liste d'un élément).",
       "type": "array",
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": 1,
       "uniqueItems": true,
       "items": {
         "enum": [
