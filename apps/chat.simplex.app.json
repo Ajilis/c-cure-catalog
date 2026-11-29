@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "chat.simplex.app",
+  "name": "SimpleX Chat",
+  "summary": "Messagerie chiffrée sans aucun identifiant : ni numéro, ni pseudo.",
+  "description": "Messagerie sans identifiant d'utilisateur : vos contacts vous rejoignent par un lien ou un QR code que vous leur donnez. Messages, fichiers, appels audio et vidéo chiffrés de bout en bout.\n\nVotre profil et vos contacts restent sur votre téléphone, inaccessibles aux serveurs. Possibilité d'utiliser vos propres serveurs.",
+  "repo": "simplex-chat/simplex-chat",
+  "author": "SimpleX Chat",
+  "website": "https://simplex.chat",
+  "categories": ["Communication"],
+  "apkPattern": "^simplex-(aarch64|armv7a)\\.apk$",
+  "signingCertSha256": [
+    "3c52c4fd3cad1c07c9b00a7080e358fab9fefcb8af5aec147765f16d0f21ad85"
+  ],
+  "addedAt": "2026-11-29"
+}

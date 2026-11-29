@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "io.element.android.x",
+  "name": "Element X",
+  "summary": "Messagerie et appels chiffrés sur Matrix, le réseau ouvert et décentralisé.",
+  "description": "Messagerie instantanée et appels vidéo chiffrés de bout en bout, sur le protocole ouvert Matrix : choisissez votre serveur ou hébergez le vôtre.\n\nVersion sans services Google : pour recevoir les notifications, installez une application UnifiedPush comme ntfy.",
+  "repo": "element-hq/element-x-android",
+  "author": "Element (New Vector Ltd)",
+  "website": "https://element.io",
+  "categories": ["Communication"],
+  "apkPattern": "^app-fdroid-.*-release-signed\\.apk$",
+  "signingCertSha256": [
+    "6a2fdc3148049ce0d5c6e85010723b83fb207d20c7477f5c22ac53c877e92d47"
+  ],
+  "addedAt": "2026-11-29"
+}
