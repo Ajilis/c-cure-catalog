@@ -28,6 +28,8 @@ Elle n'appelle jamais l'API GitHub, donc pas de limite de 60 requêtes/heure cô
 | Chemin | Rôle |
 |---|---|
 | `apps/<id>.json` | Une fiche par application (voir [CONTRIBUTING.md](CONTRIBUTING.md)) |
+| `configs/<id>/` | Fichiers de configuration proposés par le store pour une application (champ `config`) |
+| `site/` | Pages statiques publiées avec le catalogue (page d'installation `installer/`) |
 | `schema/app.schema.json` | Schéma des fiches (validation + autocomplétion dans VS Code) |
 | `scripts/build_index.py` | Génère `index.json` à partir des fiches et de GitHub |
 | `tests/` | Tests hors ligne du script |
@@ -52,6 +54,11 @@ doit être mise à jour en conséquence (`data/CatalogModels.kt`).
     "repo": "FossifyOrg/Gallery", "repoUrl": "https://github.com/FossifyOrg/Gallery",
     "website": null, "iconUrl": "https://…", "stars": 1200, "archived": false,
     "antiFeatures": [], "signingCertSha256": [], "addedAt": "2026-11-28",
+    "config": {                            // null si aucun fichier de configuration n'est proposé
+      "path": "configs/org.fossify.gallery/reglages.gz",   // relatif à l'adresse de index.json
+      "fileName": "reglages.gz", "size": 1234, "sha256": "…",   // vérifié par l'app avant enregistrement
+      "title": "…", "description": "…", "steps": ["…", "…"]
+    },
     "release": {                           // null si le projet n'a pas (encore) de release avec APK
       "tag": "1.14.3", "name": "…", "publishedAt": "…", "url": "…", "prerelease": false, "notes": "…",
       "assets": [{

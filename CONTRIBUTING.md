@@ -53,7 +53,34 @@ apksigner verify --print-certs app.apk | grep "SHA-256"
 keytool -printcert -jarfile app.apk | grep "SHA256:"   # puis retirer les « : » et passer en minuscules
 ```
 
-## 4. Ouvrir la Pull Request
+## 4. Proposer un fichier de configuration (facultatif)
+
+Le store peut proposer un fichier de configuration à importer dans l'application (bouton
+« Installer la configuration » sur sa fiche). Android isole les applications : le store enregistre
+le fichier dans **Téléchargements**, puis l'utilisateur l'importe en suivant les étapes affichées.
+
+1. Exportez la configuration depuis l'application elle-même (sa fonction de sauvegarde ou d'export).
+2. Placez le fichier dans `configs/<id de l'application>/` (5 Mo maximum).
+3. Ajoutez le champ `config` à la fiche :
+
+```json
+"config": {
+  "file": "configs/dev.kerballone.spamblocker/SpamBlocker.THE-PHONE.gz",
+  "title": "Règles THE PHONE",
+  "description": "Règles anti-spam recommandées pour les téléphones THE PHONE.",
+  "steps": [
+    "Ouvrez SpamBlocker Extended, onglet Paramètres.",
+    "Dans la section Divers, ouvrez Sauvegarde.",
+    "Touchez « Importer » et choisissez le fichier dans Téléchargements."
+  ]
+}
+```
+
+Le catalogue publie le fichier et inscrit son empreinte SHA-256 dans `index.json` : le store refuse
+un fichier qui ne correspond pas. Ne mettez jamais de mot de passe ni de clé privée dans un fichier
+de configuration : le catalogue est public.
+
+## 5. Ouvrir la Pull Request
 
 Le contrôle automatique valide la fiche, télécharge les APK retenus, vérifie le nom de paquet et la
 signature, puis affiche un résumé dans l'onglet **Checks**. Une fois fusionnée, l'application apparaît
