@@ -35,6 +35,22 @@ jobs:
               || echo "(erreur ou aucune release)"
           done < sonde/depots.txt
 
+      - name: Signataires dans l'index F-Droid (builds reproductibles signés par le développeur)
+        run: |
+          curl -sfL -o /tmp/fdroid.json https://f-droid.org/repo/index-v2.json
+          python3 - <<'PY'
+          import json
+          idx = json.load(open("/tmp/fdroid.json"))
+          for pkg in open("sonde/fdroid.txt").read().split():
+              p = idx["packages"].get(pkg)
+              if not p:
+                  print(pkg, ": absent de F-Droid"); continue
+              vs = sorted(p["versions"].values(), key=lambda v: v["manifest"]["versionCode"], reverse=True)[:3]
+              for v in vs:
+                  m = v["manifest"]
+                  print(pkg, m["versionName"], m["versionCode"], "signataire=", ",".join(m.get("signer", {}).get("sha256", [])), "fichier=", v["file"]["name"])
+          PY
+
       - name: Inspection des APK
         env:
           GITHUB_TOKEN: ${{ github.token }}
