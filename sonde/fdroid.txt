@@ -1,3 +1,1 @@
-chat.simplex.app
-io.element.android.x
-org.briarproject.briar.android
+dev.kerballone.spamblocker
