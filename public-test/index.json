@@ -1,0 +1,58 @@
+{
+ "formatVersion": 1,
+ "name": "C-Cure (test configuration)",
+ "generatedAt": "2026-11-29T19:00:00Z",
+ "apps": [
+  {
+   "id": "dev.kerballone.spamblocker",
+   "name": "SpamBlocker Extended",
+   "summary": "Bloque les appels, SMS et notifications indésirables selon vos règles.",
+   "description": "Catalogue de test : vérification du bouton « Installer la configuration ».",
+   "categories": [
+    "Sécurité"
+   ],
+   "license": "MIT",
+   "author": "KerballOne",
+   "repo": "KerballOne/SpamBlocker-Extended",
+   "repoUrl": "https://github.com/KerballOne/SpamBlocker-Extended",
+   "iconUrl": "https://raw.githubusercontent.com/KerballOne/SpamBlocker-Extended/master/metadata/en-US/images/icon.png",
+   "signingCertSha256": [
+    "47ccf88ffc2985edae38965edf770a338d858fa5d1ae8b80ddf720f744e48cf3"
+   ],
+   "config": {
+    "path": "configs/dev.kerballone.spamblocker/SpamBlocker.THE-PHONE.gz",
+    "fileName": "SpamBlocker.THE-PHONE.gz",
+    "size": 80,
+    "sha256": "dcbede3108fa1a6d79e43f6f2280835e2ecd42f9159ba8fd3dc613aa3742d43d",
+    "title": "Règles THE PHONE",
+    "description": "Règles anti-spam recommandées pour les téléphones THE PHONE.",
+    "steps": [
+     "Ouvrez SpamBlocker Extended.",
+     "Allez dans Réglages, section Divers, puis Sauvegarde/restauration.",
+     "Touchez « Importer » et choisissez le fichier SpamBlocker.THE-PHONE.gz dans Téléchargements.",
+     "Validez les éléments à importer : l'application redémarre avec la nouvelle configuration."
+    ]
+   },
+   "release": {
+    "tag": "v6.2.3",
+    "name": "v6.2.3",
+    "publishedAt": "2026-11-23T19:20:08Z",
+    "url": "https://github.com/KerballOne/SpamBlocker-Extended/releases/tag/v6.2.3",
+    "notes": "Version de test.",
+    "assets": [
+     {
+      "name": "SpamBlocker-Extended-6.2.3.apk",
+      "url": "https://github.com/KerballOne/SpamBlocker-Extended/releases/download/v6.2.3/SpamBlocker-Extended-6.2.3.apk",
+      "size": 8400000,
+      "packageName": "dev.kerballone.spamblocker",
+      "versionCode": 623,
+      "versionName": "6.2.3",
+      "minSdk": 29,
+      "abis": [],
+      "signer": "47ccf88ffc2985edae38965edf770a338d858fa5d1ae8b80ddf720f744e48cf3"
+     }
+    ]
+   }
+  }
+ ]
+}
