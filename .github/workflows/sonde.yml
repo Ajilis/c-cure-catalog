@@ -1,0 +1,41 @@
+name: Sonde (candidats au catalogue)
+
+# Outil d'ajout d'applications : liste les releases des dépôts candidats
+# (sonde/depots.txt) et inspecte les APK des fiches de sonde/apps. Ne publie rien.
+on:
+  push:
+    branches: ["sonde/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Releases des dépôts candidats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while read -r repo; do
+            [ -z "$repo" ] && continue
+            echo "=== $repo"
+            gh api "repos/$repo/releases?per_page=10" \
+              --jq '.[] | "\(.tag_name) | pre=\(.prerelease) | \(.published_at[:10]) | \([.assets[] | "\(.name) (\(.size/1048576|floor) Mo)"] | join(", "))"' \
+              || echo "(erreur ou aucune release)"
+          done < sonde/depots.txt
+
+      - name: Inspection des APK
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/build_index.py --apps sonde/apps --out /tmp/sonde || true
