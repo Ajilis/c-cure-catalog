@@ -21,7 +21,8 @@
       "Ouvrez SpamBlocker Extended et touchez l'onglet Paramètres.",
       "Descendez jusqu'à la section Divers (touchez son titre pour la déplier si besoin).",
       "Sur la ligne Sauvegarde, touchez « Importer » et choisissez SpamBlocker_France_global_v5.gz dans Téléchargements.",
-      "Gardez tous les éléments cochés et validez, puis touchez « OK » au message « Importé avec succès » : l'application redémarre avec la nouvelle configuration."
+      "Laissez les éléments proposés sélectionnés et touchez « Importer » : le message « Importé avec succès » s'affiche et l'application redémarre.",
+      "Si l'interrupteur « Filtrage » en haut des Paramètres est désactivé, activez-le et accordez les autorisations demandées."
     ]
   },
   "addedAt": "2026-11-29"
