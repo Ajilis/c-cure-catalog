@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "dev.kerballone.spamblocker",
+  "name": "SpamBlocker Extended",
+  "summary": "Bloque les appels, SMS et notifications indésirables selon vos règles.",
+  "description": "Filtre les appels, les SMS et les notifications indésirables à l'aide de règles : contacts, numéros ou contenus de SMS (expressions régulières), attestation STIR des appels, appels répétés, numéros composés, applications utilisées récemment, plages horaires.\n\nPeut aussi filtrer les notifications des applications de votre choix et extraire le numéro des notifications de messagerie vocale. Open source, nécessite Android 10 ou plus récent.",
+  "repo": "KerballOne/SpamBlocker-Extended",
+  "author": "KerballOne",
+  "categories": ["Sécurité"],
+  "apkPattern": "^SpamBlocker-Extended-\\d[\\d.]*\\.apk$",
+  "signingCertSha256": [
+    "47ccf88ffc2985edae38965edf770a338d858fa5d1ae8b80ddf720f744e48cf3"
+  ],
+  "addedAt": "2026-11-29"
+}
