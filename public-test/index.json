@@ -54,5 +54,20 @@
     ]
    }
   }
+ ],
+ "wallpapers": [
+  {
+   "id": "test-c-cure",
+   "title": "C-Cure Systems (test)",
+   "description": "Image de test pour vérifier la fonction fond d'écran du store.",
+   "path": "wallpapers/test-c-cure.jpg",
+   "fileName": "test-c-cure.jpg",
+   "size": 268646,
+   "sha256": "bfb7520e49e3d0055dc3ab60aec6eeb06d8d96f9b77b195ac94e66d44be79bcb",
+   "width": 1440,
+   "height": 3200,
+   "preview": "wallpapers/test-c-cure.preview.jpg",
+   "addedAt": "2026-12-04"
+  }
  ]
 }
