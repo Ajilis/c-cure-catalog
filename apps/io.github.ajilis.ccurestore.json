@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "io.github.ajilis.ccurestore",
+  "name": "C-Cure Store",
+  "summary": "Le store des applications THE PHONE : installe et met à jour les applications vérifiées.",
+  "description": "Installe et met à jour les applications du catalogue C-Cure depuis leurs versions officielles, en vérifiant la signature de chaque fichier. Propose aussi les configurations et le fond d'écran C-Cure Systems.\n\nC-Cure Store se met lui-même à jour depuis cet onglet.",
+  "repo": "Ajilis/c-cure-store",
+  "author": "C-Cure Systems",
+  "website": "https://ajilis.github.io/c-cure-catalog/installer/",
+  "categories": ["Système"],
+  "apkPattern": "^CCureStore-\\d[\\d.]*\\.apk$",
+  "signingCertSha256": [
+    "85e87b6a1f91fe202d283a16fde3809b10f2f4a25563e022e5e16a085c80d38e"
+  ],
+  "addedAt": "2026-12-04"
+}
