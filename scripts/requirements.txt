@@ -1,3 +1,4 @@
 requests>=2.34.2,<3
 jsonschema>=4.26.0,<5
 segno>=1.6,<2
+Pillow>=12,<13

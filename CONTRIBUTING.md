@@ -80,7 +80,30 @@ Le catalogue publie le fichier et inscrit son empreinte SHA-256 dans `index.json
 un fichier qui ne correspond pas. Ne mettez jamais de mot de passe ni de clé privée dans un fichier
 de configuration : le catalogue est public.
 
-## 5. Ouvrir la Pull Request
+## 5. Proposer un fond d'écran (facultatif)
+
+Le store affiche les fonds d'écran du catalogue dans l'onglet « Aujourd'hui » : un bouton les
+applique à l'écran d'accueil et/ou de verrouillage, un autre les enregistre dans Photos.
+
+1. Placez l'image dans `wallpapers/` : JPEG, PNG ou WebP, en portrait, idéalement 1440×3200
+   (20 Mo maximum).
+2. Créez `wallpapers/<id>.json` :
+
+```json
+{
+  "$schema": "../schema/wallpaper.schema.json",
+  "id": "c-cure-systems",
+  "title": "C-Cure Systems",
+  "description": "Fond d'écran officiel des téléphones THE PHONE.",
+  "file": "wallpapers/c-cure-systems.jpg",
+  "addedAt": "2026-12-04"
+}
+```
+
+La publication vérifie l'image (lisible, portrait, définition suffisante), inscrit son empreinte
+SHA-256 dans `index.json` et génère un aperçu léger pour le store.
+
+## 6. Ouvrir la Pull Request
 
 Le contrôle automatique valide la fiche, télécharge les APK retenus, vérifie le nom de paquet et la
 signature, puis affiche un résumé dans l'onglet **Checks**. Une fois fusionnée, l'application apparaît

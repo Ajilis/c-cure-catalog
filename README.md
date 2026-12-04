@@ -29,6 +29,7 @@ Elle n'appelle jamais l'API GitHub, donc pas de limite de 60 requêtes/heure cô
 |---|---|
 | `apps/<id>.json` | Une fiche par application (voir [CONTRIBUTING.md](CONTRIBUTING.md)) |
 | `configs/<id>/` | Fichiers de configuration proposés par le store pour une application (champ `config`) |
+| `wallpapers/` | Fonds d'écran proposés par le store : `<id>.json` + l'image |
 | `site/` | Pages statiques publiées avec le catalogue (page d'installation `installer/`) |
 | `schema/app.schema.json` | Schéma des fiches (validation + autocomplétion dans VS Code) |
 | `scripts/build_index.py` | Génère `index.json` à partir des fiches et de GitHub |
@@ -71,6 +72,12 @@ doit être mise à jour en conséquence (`data/CatalogModels.kt`).
         "signer": "…"                      // SHA-256 du certificat de signature
       }]
     }
+  }],
+  "wallpapers": [{                         // fonds d'écran (liste vide s'il n'y en a pas)
+    "id": "c-cure-systems", "title": "C-Cure Systems", "description": "…",
+    "path": "wallpapers/c-cure-systems.jpg", "fileName": "c-cure-systems.jpg",
+    "size": 1234567, "sha256": "…", "width": 1440, "height": 3200,
+    "preview": "wallpapers/c-cure-systems.preview.jpg", "addedAt": "2026-12-04"
   }]
 }
 ```

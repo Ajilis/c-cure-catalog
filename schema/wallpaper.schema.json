@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ajilis.github.io/c-cure-catalog/schema/wallpaper.schema.json",
+  "title": "Fond d'écran du catalogue C-Cure",
+  "description": "Fond d'écran proposé par le store (wallpapers/<id>.json, image à côté).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "file"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "description": "Identifiant : minuscules, chiffres et tirets ; le fichier s'appelle <id>.json.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "description": { "type": "string", "maxLength": 300 },
+    "file": {
+      "description": "Image dans ce dépôt : wallpapers/<nom>.jpg, .jpeg, .png ou .webp (20 Mo maximum).",
+      "type": "string",
+      "pattern": "^wallpapers/[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(jpg|jpeg|png|webp)$"
+    },
+    "addedAt": { "type": "string", "format": "date" }
+  }
+}

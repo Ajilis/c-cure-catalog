@@ -39,6 +39,8 @@ CATALOG_NAME = os.environ.get("CATALOG_NAME", "C-Cure Store")
 DEFAULT_APK_PATTERN = r"\.apk$"
 MAX_APKS_PER_APP = 8          # évite de télécharger des dizaines d'APK pour un seul projet
 MAX_CONFIG_BYTES = 5 * 1024 * 1024   # fichier de configuration proposé par le store
+MAX_WALLPAPER_BYTES = 20 * 1024 * 1024
+WALLPAPER_PREVIEW_WIDTH = 540        # aperçu affiché dans le store (l'image complète n'est téléchargée qu'à l'application)
 MAX_APK_BYTES = 400 * 1024 * 1024
 MAX_NOTES_CHARS = 5000
 RELEASES_PER_PAGE = 15
@@ -545,6 +547,98 @@ def build_index(entries: list[dict[str, Any]], src: Source, inspector: Inspector
 
 
 # --------------------------------------------------------------------------- #
+# Fonds d'écran
+# --------------------------------------------------------------------------- #
+def load_wallpapers(wall_dir: Path, schema_path: Path, report: Report) -> list[dict[str, Any]]:
+    """Fiches wallpapers/<id>.json (les images sont à côté)."""
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    if not wall_dir.is_dir():
+        return []
+    validator = Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")),
+                                     format_checker=FormatChecker())
+    entries: list[dict[str, Any]] = []
+    for path in sorted(wall_dir.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            report.error(f"wallpapers/{path.name} : JSON invalide ({exc})")
+            continue
+        problems = sorted(validator.iter_errors(data), key=lambda e: list(e.path))
+        for problem in problems:
+            where = "/".join(str(p) for p in problem.path) or "(racine)"
+            report.error(f"wallpapers/{path.name} : {where} : {problem.message}")
+        if problems:
+            continue
+        if path.stem != data["id"]:
+            report.error(f"wallpapers/{path.name} : le fichier doit s'appeler {data['id']}.json")
+            continue
+        entries.append(data)
+    return entries
+
+
+def build_wallpaper(entry: dict[str, Any], root: Path, report: Report) -> dict[str, Any] | None:
+    from PIL import Image
+
+    rel = entry["file"]
+    path = (root / rel).resolve()
+    if not path.is_relative_to((root / "wallpapers").resolve()) or not path.is_file():
+        report.error(f"fond d'écran {entry['id']} : image introuvable ({rel})")
+        return None
+    data = path.read_bytes()
+    if len(data) > MAX_WALLPAPER_BYTES:
+        report.error(f"fond d'écran {entry['id']} : image trop lourde ({len(data) // 1_000_000} Mo, 20 Mo maximum)")
+        return None
+    try:
+        with Image.open(path) as img:
+            img.verify()
+        with Image.open(path) as img:
+            width, height = img.size
+    except Exception as exc:  # image illisible ou corrompue
+        report.error(f"fond d'écran {entry['id']} : image illisible ({exc})")
+        return None
+    if height < width:
+        report.warn(f"fond d'écran {entry['id']} : image en paysage ({width}×{height}), elle sera recadrée sur un téléphone")
+    elif height < 1920:
+        report.warn(f"fond d'écran {entry['id']} : définition faible ({width}×{height}), floue sur les écrans récents")
+    return {
+        "id": entry["id"],
+        "title": entry["title"],
+        "description": entry.get("description"),
+        "path": rel,
+        "fileName": path.name,
+        "size": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "width": width,
+        "height": height,
+        "preview": f"wallpapers/{entry['id']}.preview.jpg",
+        "addedAt": entry.get("addedAt"),
+    }
+
+
+def build_wallpapers(root: Path, report: Report) -> list[dict[str, Any]]:
+    entries = load_wallpapers(root / "wallpapers", root / "schema" / "wallpaper.schema.json", report)
+    records = [r for e in entries if (r := build_wallpaper(e, root, report)) is not None]
+    return sorted(records, key=lambda r: r["title"].casefold())
+
+
+def write_wallpapers(index: dict[str, Any], out: Path, root: Path = ROOT) -> None:
+    """Copie les images et génère leurs aperçus (JPEG de WALLPAPER_PREVIEW_WIDTH px de large)."""
+    from PIL import Image, ImageOps
+
+    for wp in index.get("wallpapers", []):
+        dest = out / wp["path"]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / wp["path"], dest)
+        with Image.open(root / wp["path"]) as img:
+            preview = ImageOps.exif_transpose(img).convert("RGB")
+            ratio = WALLPAPER_PREVIEW_WIDTH / preview.width
+            if ratio < 1:
+                preview = preview.resize((WALLPAPER_PREVIEW_WIDTH, round(preview.height * ratio)), Image.LANCZOS)
+            preview.save(out / wp["preview"], "JPEG", quality=82, optimize=True, progressive=True)
+
+
+# --------------------------------------------------------------------------- #
 # Sorties
 # --------------------------------------------------------------------------- #
 def write_outputs(index: dict[str, Any], out: Path) -> None:
@@ -552,6 +646,7 @@ def write_outputs(index: dict[str, Any], out: Path) -> None:
     (out / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     shutil.copytree(ROOT / "schema", out / "schema", dirs_exist_ok=True)
+    write_wallpapers(index, out)
     if (ROOT / "configs").is_dir():   # fichiers de configuration proposés par le store
         shutil.copytree(ROOT / "configs", out / "configs", dirs_exist_ok=True)
     if (ROOT / "site").is_dir():   # pages statiques (page d'installation…)
@@ -649,6 +744,8 @@ def main(argv: list[str] | None = None) -> int:
     report = Report()
     entries = load_entries(args.apps, args.schema, report)
     print(f"{len(entries)} fiche(s) valide(s)")
+    if args.check_only:
+        print(f"{len(build_wallpapers(ROOT, report))} fond(s) d'écran valide(s)")
     if args.check_only or report.errors:
         report.write_step_summary()
         return 1 if report.errors else 0
@@ -662,8 +759,11 @@ def main(argv: list[str] | None = None) -> int:
     inspector: Inspector = NoInspector() if args.no_inspect else SdkInspector()
     previous = fetch_previous(args.previous, report)
     index = build_index(entries, src, inspector, previous, report, only=only, strict=args.strict)
+    index["wallpapers"] = build_wallpapers(ROOT, report)
     write_outputs(index, args.out)
     print(f"{len(index['apps'])} application(s) écrite(s) dans {args.out / 'index.json'}")
+    for wp in index["wallpapers"]:
+        print(f"fond d'écran {wp['id']} : {wp['path']} | {wp['width']}×{wp['height']} | {wp['size']} octets | sha256={wp['sha256']}")
     print_details(index)
     report.write_step_summary()
     # En publication, un projet en erreur (dépôt supprimé, APK mal signé…) est écarté

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -263,6 +264,66 @@ class ConfigTests(unittest.TestCase):
         app, report = self.build(BuildTests.entry, {})
         self.assertIsNone(app["config"])
         self.assertEqual(report.errors, [])
+
+
+class WallpaperTests(unittest.TestCase):
+    def make_root(self, tmp, size=(1440, 3200), fmt="PNG", entry=None):
+        from PIL import Image
+        root = Path(tmp)
+        (root / "wallpapers").mkdir()
+        (root / "schema").mkdir()
+        shutil.copy(bi.ROOT / "schema" / "wallpaper.schema.json", root / "schema")
+        Image.new("RGB", size, (21, 25, 26)).save(root / "wallpapers" / "fond.png", fmt)
+        entry = entry or {"id": "c-cure", "title": "C-Cure", "file": "wallpapers/fond.png"}
+        (root / "wallpapers" / f"{entry['id']}.json").write_text(json.dumps(entry), encoding="utf-8")
+        return root
+
+    def test_wallpaper_record_and_preview(self):
+        import hashlib
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp)
+            report = bi.Report()
+            walls = bi.build_wallpapers(root, report)
+            self.assertEqual(report.errors + report.warnings, [])
+            wp = walls[0]
+            data = (root / "wallpapers" / "fond.png").read_bytes()
+            self.assertEqual((wp["width"], wp["height"], wp["size"]), (1440, 3200, len(data)))
+            self.assertEqual(wp["sha256"], hashlib.sha256(data).hexdigest())
+            self.assertEqual(wp["preview"], "wallpapers/c-cure.preview.jpg")
+            out = root / "out"
+            bi.write_wallpapers({"wallpapers": walls}, out, root)
+            self.assertEqual((out / "wallpapers" / "fond.png").read_bytes(), data)
+            with Image.open(out / wp["preview"]) as preview:
+                self.assertEqual(preview.size, (540, 1200))
+
+    def test_low_resolution_and_landscape_warn(self):
+        for size, word in [((1080, 1080), "définition faible"), ((3200, 1440), "paysage")]:
+            with tempfile.TemporaryDirectory() as tmp:
+                report = bi.Report()
+                self.assertEqual(len(bi.build_wallpapers(self.make_root(tmp, size), report)), 1)
+                self.assertTrue(any(word in w for w in report.warnings), report.warnings)
+
+    def test_missing_image_and_bad_name_are_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp, entry={"id": "autre", "title": "X", "file": "wallpapers/absent.png"})
+            report = bi.Report()
+            self.assertEqual(bi.build_wallpapers(root, report), [])
+            self.assertTrue(any("introuvable" in e for e in report.errors))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp)
+            (root / "wallpapers" / "c-cure.json").rename(root / "wallpapers" / "mauvais-nom.json")
+            report = bi.Report()
+            self.assertEqual(bi.build_wallpapers(root, report), [])
+            self.assertTrue(any("doit s'appeler c-cure.json" in e for e in report.errors))
+
+    def test_corrupt_image_is_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp)
+            (root / "wallpapers" / "fond.png").write_bytes(b"pas une image")
+            report = bi.Report()
+            self.assertEqual(bi.build_wallpapers(root, report), [])
+            self.assertTrue(any("illisible" in e for e in report.errors))
 
 
 class EntriesTests(unittest.TestCase):
