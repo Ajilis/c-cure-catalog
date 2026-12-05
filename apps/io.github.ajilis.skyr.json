@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "io.github.ajilis.skyr",
+  "name": "Skyr",
+  "summary": "Notes de réunion privées : enregistre, transcrit, résume et interroge vos réunions, entièrement sur le téléphone.",
+  "description": "Enregistre une réunion ou importe un fichier audio, puis transcrit, sépare les voix, rédige les notes et répond à vos questions sur vos réunions. Tout se fait sur le téléphone : aucun compte, aucun serveur, rien ne quitte l'appareil.\n\nLes modèles ouverts (transcription, notes, voix, recherche) se téléchargent une fois depuis l'application, selon la mémoire du téléphone ; ensuite tout fonctionne hors ligne. Export en PDF et Markdown, sauvegarde ZIP.\n\nAndroid 12 ou plus récent, processeur 64 bits.",
+  "repo": "Ajilis/Skyr",
+  "author": "C-Cure Systems",
+  "categories": ["Productivité"],
+  "apkPattern": "^Skyr-\\d[\\d.]*\\.apk$",
+  "signingCertSha256": [
+    "85e87b6a1f91fe202d283a16fde3809b10f2f4a25563e022e5e16a085c80d38e"
+  ],
+  "addedAt": "2026-12-05"
+}
