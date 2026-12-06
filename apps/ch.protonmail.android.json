@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "ch.protonmail.android",
+  "name": "Proton Mail",
+  "summary": "Messagerie e-mail chiffrée de bout en bout, hébergée en Suisse.",
+  "description": "Le client officiel de Proton Mail : e-mails et pièces jointes chiffrés de bout en bout, plusieurs comptes, dossiers et libellés, e-mails protégés par mot de passe pour n'importe quel destinataire, mode hors ligne.\n\nVos messages sont stockés chiffrés sur les serveurs de Proton en Suisse : personne d'autre que vous ne peut les lire. Nécessite Android 10 ou plus récent.",
+  "repo": "ProtonMail/android-mail",
+  "author": "Proton AG",
+  "website": "https://proton.me/mail",
+  "categories": ["Communication"],
+  "apkPattern": "^ProtonMail-\\d[\\d.]*_\\d+\\.apk$",
+  "signingCertSha256": [
+    "dcc9439ec1a6c6a8d0203f3423ee42bcc8b970628e53cb73a0393f398dd5b853"
+  ],
+  "addedAt": "2026-12-06"
+}
