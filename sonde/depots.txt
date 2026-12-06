@@ -1,2 +1,1 @@
-ProtonMail/android-mail
-ProtonMail/proton-mail-android
+Arcticons-Team/Arcticons
