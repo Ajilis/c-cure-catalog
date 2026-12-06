@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "com.donnnno.arcticons",
+  "name": "Arcticons",
+  "summary": "Pack d'icônes à traits fins blancs, pour un écran au fond sombre.",
+  "description": "Près de 15 000 icônes monochromes dessinées à la main, à traits blancs : un écran d'accueil sobre et cohérent, assorti au fond d'écran C-Cure Systems.\n\nPack d'icônes : il s'applique depuis un lanceur compatible (Lawnchair, Niagara, Nova…). Sur Samsung ou OnePlus, il s'applique avec Theme Park. Le lanceur d'origine des téléphones Pixel ne prend pas en charge les packs d'icônes.",
+  "repo": "Arcticons-Team/Arcticons",
+  "author": "Arcticons Team",
+  "website": "https://arcticons.com",
+  "categories": ["Système"],
+  "apkPattern": "^Arcticons-\\d[\\d.]*-normal-release\\.apk$",
+  "signingCertSha256": [
+    "299bb9312e39130d0d33ed42bf98567f726ab11a04dc950c5b6c162e28c869c5"
+  ],
+  "addedAt": "2026-12-06"
+}
