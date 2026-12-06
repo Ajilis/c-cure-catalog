@@ -1,1 +1,2 @@
-KerballOne/SpamBlocker-Extended
+ProtonMail/android-mail
+ProtonMail/proton-mail-android

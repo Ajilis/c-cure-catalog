@@ -1,1 +1,1 @@
-dev.kerballone.spamblocker
+ch.protonmail.android
