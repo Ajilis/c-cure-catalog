@@ -2,7 +2,7 @@
   "$schema": "../schema/wallpaper.schema.json",
   "id": "c-cure-systems",
   "title": "C-Cure Systems",
-  "description": "Fond d'écran officiel des téléphones C-Cure : le blason argenté sur fond noir.",
-  "file": "wallpapers/c-cure-systems.png",
-  "addedAt": "2026-12-04"
+  "description": "Fond d'écran officiel des téléphones C-Cure : le bouclier blanc sur fond noir.",
+  "file": "wallpapers/c-cure-bouclier.png",
+  "addedAt": "2026-12-12"
 }

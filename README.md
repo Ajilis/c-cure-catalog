@@ -77,7 +77,7 @@ doit être mise à jour en conséquence (`data/CatalogModels.kt`).
     "id": "c-cure-systems", "title": "C-Cure Systems", "description": "…",
     "path": "wallpapers/c-cure-systems.jpg", "fileName": "c-cure-systems.jpg",
     "size": 1234567, "sha256": "…", "width": 1440, "height": 3200,
-    "preview": "wallpapers/c-cure-systems.preview.jpg", "addedAt": "2026-12-04"
+    "preview": "wallpapers/c-cure-systems.<début du sha256>.preview.jpg", "addedAt": "2026-12-04"
   }]
 }
 ```

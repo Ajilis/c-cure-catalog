@@ -611,7 +611,8 @@ def build_wallpaper(entry: dict[str, Any], root: Path, report: Report) -> dict[s
         "sha256": hashlib.sha256(data).hexdigest(),
         "width": width,
         "height": height,
-        "preview": f"wallpapers/{entry['id']}.preview.jpg",
+        # Nom lié au contenu : un nouvel aperçu n'est jamais masqué par le cache des téléphones.
+        "preview": f"wallpapers/{entry['id']}.{hashlib.sha256(data).hexdigest()[:12]}.preview.jpg",
         "addedAt": entry.get("addedAt"),
     }
 

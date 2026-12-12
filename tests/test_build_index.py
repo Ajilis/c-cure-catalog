@@ -290,7 +290,7 @@ class WallpaperTests(unittest.TestCase):
             data = (root / "wallpapers" / "fond.png").read_bytes()
             self.assertEqual((wp["width"], wp["height"], wp["size"]), (1440, 3200, len(data)))
             self.assertEqual(wp["sha256"], hashlib.sha256(data).hexdigest())
-            self.assertEqual(wp["preview"], "wallpapers/c-cure.preview.jpg")
+            self.assertEqual(wp["preview"], f"wallpapers/c-cure.{wp['sha256'][:12]}.preview.jpg")
             out = root / "out"
             bi.write_wallpapers({"wallpapers": walls}, out, root)
             self.assertEqual((out / "wallpapers" / "fond.png").read_bytes(), data)
